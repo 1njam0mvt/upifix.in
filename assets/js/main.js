@@ -26,6 +26,43 @@ var BASE = window.__BASE__ || "";
   });
 })();
 
+/* ---------- mobile nav menu (three-dot button) ---------- */
+(function () {
+  var nav = document.getElementById("mainnav");
+  var langbox = document.querySelector(".langbox");
+  if (!nav || !langbox) return;
+  document.documentElement.classList.add("js");
+  var btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "nav-menu-btn";
+  btn.setAttribute("aria-label", "Open menu");
+  btn.setAttribute("aria-expanded", "false");
+  btn.setAttribute("aria-controls", "mainnav");
+  btn.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>';
+  langbox.appendChild(btn);
+  function closeMenu() {
+    nav.classList.remove("open");
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-label", "Open menu");
+  }
+  btn.addEventListener("click", function (ev) {
+    ev.stopPropagation();
+    var open = nav.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  });
+  nav.addEventListener("click", function (ev) {
+    if (ev.target.closest("a")) closeMenu();
+  });
+  document.addEventListener("click", function (ev) {
+    if (!nav.classList.contains("open")) return;
+    if (!ev.target.closest("header.site")) closeMenu();
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape") closeMenu();
+  });
+})();
+
 /* ---------- dismissible fraud banner ---------- */
 (function () {
   var strip = document.getElementById("fraud-strip"), btn = document.getElementById("strip-close");
