@@ -1,4 +1,4 @@
-# UPIFix — upifix.in
+# UPIFix — upifixonline.com
 User-agent: *
 Allow: /
 
@@ -26,4 +26,4 @@ Allow: /
 User-agent: cohere-ai
 Allow: /
 
-Sitemap: https://upifix.in/sitemap.xml
+Sitemap: https://upifixonline.com/sitemap.xml

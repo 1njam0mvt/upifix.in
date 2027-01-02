@@ -1,12 +1,12 @@
-# UPIFix - upifix.in
+# UPIFix - upifixonline.com
 
 Static site. No build step.
 
 ## Upload
 1. Upload everything inside this folder to your host's web root.
-2. Point upifix.in at the host and turn on HTTPS.
-3. Create the mailbox support@upifix.in (shown on the Contact page).
-4. Submit https://upifix.in/sitemap.xml in Google Search Console.
+2. Point upifixonline.com at the host and turn on HTTPS.
+3. Create the mailbox support@upifixonline.com (shown on the Contact page).
+4. Submit https://upifixonline.com/sitemap.xml in Google Search Console.
 
 ## Still to verify before launch
 - Phone numbers for YES Bank, IDFC FIRST, Punjab & Sind and UCO (pages currently say to verify on the bank's site).
