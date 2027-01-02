@@ -67,7 +67,7 @@ var BASE = window.__BASE__ || "";
 (function () {
   var strip = document.getElementById("fraud-strip"), btn = document.getElementById("strip-close");
   if (!strip || !btn) return;
-  try { if (sessionStorage.getItem("upifix-strip-dismissed") === "1") strip.hidden = true; } catch (e) {}
+  try { if (sessionStorage.getItem("upifix-strip-dismissed") !== "1") strip.hidden = false; } catch (e) { strip.hidden = false; }
   btn.addEventListener("click", function () {
     strip.hidden = true;
     try { sessionStorage.setItem("upifix-strip-dismissed", "1"); } catch (e) {}
