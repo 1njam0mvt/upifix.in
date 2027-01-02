@@ -5,7 +5,7 @@
   --brand:#c2410c; --brand-2:#ea580c; --brand-soft:#ffedd5; --brand-ink:#9a3412;
   --accent:#ea580c; --accent-2:#f97316; --accent-deep:#c2410c; --accent-ink:#c2410c; --accent-soft:#ffedd5;
   --red:#c81e1e; --red-soft:#fdf0f0;
-  --card:#ffffff; --shadow:0 1px 2px rgba(28,25,23,.05),0 8px 24px -12px rgba(28,25,23,.14);
+  --card:#ffffff; --card-glass:rgba(255,255,255,.86); --shadow:0 1px 2px rgba(28,25,23,.05),0 8px 24px -12px rgba(28,25,23,.14);
   --radius:14px; --gutter:clamp(18px,3.2vw,56px);
 }
 @media (prefers-color-scheme: dark){
@@ -15,7 +15,7 @@
     --brand:#fb923c; --brand-2:#fdba74; --brand-soft:#431407; --brand-ink:#fdba74;
     --accent:#f97316; --accent-2:#fb923c; --accent-deep:#ea580c; --accent-ink:#fdba74; --accent-soft:#431407;
     --red:#ff8a80; --red-soft:#2b1717;
-    --card:#292524; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.6);
+    --card:#292524; --card-glass:rgba(41,37,36,.86); --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.6);
   }
 }
 *{box-sizing:border-box}
@@ -35,6 +35,7 @@ button,summary,input{min-height:2rem}
 .strip-close:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
 .strip .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:center;padding-top:9px;padding-bottom:9px;padding-right:calc(var(--gutter) + 46px);text-align:center}
 .strip a{color:#fff;text-decoration:underline;text-underline-offset:3px;padding:4px 0}
+.strip a:not(.call){display:inline-flex;align-items:center;gap:6px}
 .strip .call{background:linear-gradient(135deg,var(--accent-2),var(--accent));color:#fff;border-radius:999px;padding:4px 16px;text-decoration:none;font-weight:800}
 .strip .call:hover{text-decoration:none;opacity:.92}
 
@@ -83,7 +84,8 @@ p.secsub{color:var(--ink-2);margin:0 0 26px;max-width:none}
 a.card:hover{border-color:var(--accent);text-decoration:none;transform:translateY(-2px);box-shadow:0 10px 28px -14px rgba(237,117,46,.45)}
 .card h3{margin:0 0 6px;font-size:17.5px;letter-spacing:-.01em}
 .card p{margin:0;color:var(--ink-2);font-size:14.5px;line-height:1.55}
-.card .meta{margin-top:12px;font-size:13px;font-weight:700;color:var(--accent-ink)}
+.card .meta{display:flex;align-items:center;gap:6px;margin-top:12px;font-size:13px;font-weight:700;color:var(--accent-ink)}
+.arr{display:inline-block;vertical-align:middle;line-height:1}
 .applogo{display:inline-flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:7px 12px;height:58px;min-width:58px;margin-bottom:14px}
 .applogo img{max-height:44px;max-width:150px;width:auto;height:auto;object-fit:contain;display:block}
 .applogo.big{height:76px;padding:10px 16px;margin:4px 0 16px}
@@ -242,7 +244,7 @@ td,th{overflow-wrap:break-word}
     --brand:#fb923c; --brand-2:#fdba74; --brand-soft:#431407; --brand-ink:#fdba74;
     --accent:#f97316; --accent-2:#fb923c; --accent-deep:#ea580c; --accent-ink:#fdba74; --accent-soft:#431407;
     --red:#ff8a80; --red-soft:#2b1717;
-    --card:#292524; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.6);}
+    --card:#292524; --card-glass:rgba(41,37,36,.86); --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.6);}
 :root[data-theme="light"]{color-scheme:light}
 .theme-toggle{flex:none;width:40px;height:40px;min-height:40px;border-radius:50%;border:1.5px solid var(--line-2);background:var(--card);color:var(--ink-2);cursor:pointer;display:grid;place-items:center;padding:0}
 .theme-toggle:hover{color:var(--accent-ink);border-color:var(--accent)}
@@ -292,7 +294,7 @@ td,th{overflow-wrap:break-word}
 .nav-menu-btn{display:none}
 @media (max-width:900px){
   html.js nav.main{display:none}
-  html.js nav.main.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;flex-wrap:nowrap;gap:2px;background:var(--card);border-bottom:1px solid var(--line);box-shadow:var(--shadow);padding:10px var(--gutter) 14px;z-index:60}
+  html.js nav.main.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;flex-wrap:nowrap;gap:2px;background:var(--card-glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);box-shadow:var(--shadow);padding:10px var(--gutter) 14px;z-index:60}
   html.js nav.main.open a{display:block;width:100%;padding:12px 14px;border-radius:10px;white-space:normal}
   .nav-menu-btn{display:grid;place-items:center;flex:none;width:40px;height:40px;min-height:40px;border-radius:50%;border:1.5px solid var(--line-2);background:var(--card);color:var(--ink-2);cursor:pointer;padding:0}
   .nav-menu-btn:hover{color:var(--accent-ink);border-color:var(--accent)}
